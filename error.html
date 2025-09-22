@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Youth Force X: Athlete Portal</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: white;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Hero */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #ffcc00, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      margin-top: 15px;
+    }
+    .scroll-btn {
+      margin-top: 30px;
+      padding: 14px 30px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 30px;
+      background: #ffcc00;
+      color: #000;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .scroll-btn:hover {
+      background: #ffd633;
+      transform: scale(1.05);
+    }
+
+    /* Navbar */
+    nav {
+      width: 100%;
+      padding: 20px 10%;
+      display: flex;
+      justify-content: flex-end;
+      gap: 25px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      position: relative;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0;
+      height: 3px;
+      background: #ffcc00;
+      transition: 0.3s;
+    }
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Sections */
+    section {
+      padding: 100px 10%;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #ffcc00;
+    }
+    section p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      max-width: 850px;
+      margin: auto;
+      color: #e5e5e5;
+    }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 25px;
+      border-radius: 15px;
+      transition: 0.3s;
+      backdrop-filter: blur(10px);
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.03);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Forms */
+    form {
+      max-width: 600px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    input, select, button {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    input, select {
+      background: rgba(255,255,255,0.1);
+      color: white;
+    }
+    button {
+      background: #ffcc00;
+      color: #000;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ffd633;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: rgba(0,0,0,0.5);
+      font-size: 1rem;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <a href="#about">About</a>
+    <a href="#registration">Register</a>
+    <a href="#activity">Activity</a>
+    <a href="#mentorship">Mentorship</a>
+    <a href="#partners">NGOs & Schools</a>
+    <a href="#teamdetails">Team</a>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>Youth Force X: Athlete Portal</h1>
+    <p>Centralized platform for Registration, Tracking & Mentorship</p>
+    <a href="#registration"><button class="scroll-btn">Get Started</button></a>
+  </div>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Portal</h2>
+    <p>
+      This centralized platform empowers athletes across the nation with
+      registration, performance monitoring, mentorship opportunities, and
+      school/NGO integration to build a strong sports ecosystem.
+    </p>
+  </section>
+
+  <!-- Registration -->
+  <section id="registration">
+    <h2>Athlete Registration</h2>
+    <form>
+      <input type="text" placeholder="Full Name" required />
+      <input type="number" placeholder="Age" required />
+      <input type="text" placeholder="Sport" required />
+      <input type="text" placeholder="School/NGO" />
+      <input type="email" placeholder="Email" required />
+      <input type="tel" placeholder="Phone Number" required />
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+
+  <!-- Performance -->
+  <section id="performance">
+    <h2>Performance Tracking</h2>
+    <p>Track athlete growth with metrics, statistics, and performance history.</p>
+    <div class="cards">
+      <div class="card"><h3>Fitness Scores</h3><p>Coming Soon...</p></div>
+      <div class="card"><h3>Event Results</h3><p>Coming Soon...</p></div>
+      <div class="card"><h3>Progress Graphs</h3><p>Coming Soon...</p></div>
+    </div>
+  </section>
+
+  <!-- Mentorship -->
+  <section id="mentorship">
+    <h2>Mentorship Access</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Coach A</h3>
+        <p>Athletics Mentor</p>
+        <button>Book Session</button>
+      </div>
+      <div class="card">
+        <h3>Coach B</h3>
+        <p>Sports Psychology</p>
+        <button>Book Session</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NGOs -->
+  <section id="partners">
+    <h2>NGOs & Schools</h2>
+    <p>Institutions can onboard athletes and manage their performance journey.</p>
+    <button>Register Institution</button>
+  </section>
+
+  <!-- Team -->
+  <section id="teamdetails">
+    <h2>Team Details</h2>
+    <div class="cards">
+      <div class="card">Jahnavi</div>
+      <div class="card">Hasini</div>
+      <div class="card">Charan</div>
+      <div class="card">Karthikeya</div>
+      <div class="card">Sai Kumar</div>
+      <div class="card">Nanda Kumar</div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    Smart India Hackathon 2025 | Team CodeVengers
+  </footer>
+
+  <script>
+    // Reveal sections on scroll
+    const sections = document.querySelectorAll("section");
+    const reveal = () => {
+      const triggerBottom = window.innerHeight * 0.85;
+      sections.forEach(section => {
+        const sectionTop = section.getBoundingClientRect().top;
+        if (sectionTop < triggerBottom) {
+          section.classList.add("visible");
+        }
+      });
+    };
+    window.addEventListener("scroll", reveal);
+    reveal();
+  </script>
+</body>
+</html>
